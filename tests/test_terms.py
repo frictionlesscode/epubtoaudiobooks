@@ -144,3 +144,9 @@ def test_common_english_words_never_change():   # final review 1-4: the owner's 
 def test_one_syllable_run_needs_a_strong_anchor():   # final review 5: Lyle -> ylay
     assert wylie_runs("Lyle and Zhang met Dzung") == []
     assert [len(wylie_runs(t)) for t in ("Khyung", "'bras", "po'i", "dbyings")] == [1, 1, 1, 1]
+
+
+def test_quoted_english_word_is_not_wylie():   # Spira: 'I, the body' was read as Tibetan 'i -> "ee"
+    text = "it is not 'I, the body' that is aware; it is 'I, awareness' that is aware. Ask 'me' or 'us'."
+    assert wylie_runs(text) == []
+    assert resolve(text, {}, {}, frozenset(), {})[0] == text
