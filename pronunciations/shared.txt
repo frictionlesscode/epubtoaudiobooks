@@ -1,0 +1,3 @@
+# Shared pronunciation fixes, applied to every book.
+# One per line:  word = respelling   (case-insensitive, whole words)
+# e.g.  Dzogchen = Dzog-chen

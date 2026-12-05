@@ -1,0 +1,26 @@
+[project]
+name = "e2a"
+version = "0.1.0"
+requires-python = ">=3.12"
+# CPU torch first: pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+dependencies = ["sherpa-onnx==1.13.8", "numpy", "soundfile", "lxml", "pymupdf==2.0",
+                "coqui-tts[codec]==0.28.0", "six", "yt-dlp[default]", "psutil"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+e2a = "e2a.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["e2a"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: renders every seed-list entry (~3 min); run with -m slow",
+           "stalign: runs the real aligner (~1 min); run with -m stalign"]
+addopts = "-m \"not slow and not stalign\""

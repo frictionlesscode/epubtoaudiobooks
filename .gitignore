@@ -1,0 +1,9 @@
+.venv/
+venv/
+__pycache__/
+models/
+work/
+*.wav
+*.m4b
+.superpowers/
+*.egg-info/
