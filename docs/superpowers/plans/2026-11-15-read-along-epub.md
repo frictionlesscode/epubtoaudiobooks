@@ -16,7 +16,7 @@ supplies the callback and falls back to the plain ebook on any failure.
 
 ## Global Constraints
 
-- **The render queue is running from `the repo folder` (branch `feat/voice-clone`). Don't edit, check out or commit in that tree.** Do all work in the worktree from Task 0.
+- **The render queue is running from the main checkout (branch `feat/voice-clone`). Don't edit, check out or commit in that tree.** Do all work in the worktree from Task 0.
 - stalign is pinned: `@storyteller-platform/align@0.2.16`, with `--ctc --model quartznet15x5 --device cpu --granularity sentence`. Never `mms`, never `dml`.
 - Alignment is extra: any failure installs the plain ebook exactly as today and the render still returns 0.
 - Timeline check: the EPUB's total `media:duration` must equal the m4b's ffprobe duration within **0.5 s**.
@@ -43,7 +43,7 @@ supplies the callback and falls back to the plain ebook on any failure.
 
 ### Task 0: Worktree
 
-- [ ] **Step 1:** From `the repo folder`, run
+- [ ] **Step 1:** From the main checkout, run
   `git worktree add ..\epubtoaudiobooks-readalong -b feat/read-along feat/voice-clone`.
 - [ ] **Step 2:** Copy the spec and this plan into the worktree, then commit them there:
   `git add docs/superpowers && git commit -m "docs: read-along EPUB spec and plan"`.
