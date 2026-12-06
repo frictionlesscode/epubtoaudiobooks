@@ -98,14 +98,20 @@ class Narrator:
         return np.concatenate(parts) if parts else np.zeros(0, np.float32)
 
 
+SENTENCE_GAP, CLAUSE_GAP = 0.5, 0.2   # silence added between chunks of one segment
+
+
 def render_segments(n, segs: list[Segment], tick=None) -> np.ndarray:
     """tick() runs before every chunk, so a long chapter can change threads mid-way (night starts at 22:00)."""
     parts = []
     for s in segs:
-        for c in chunk_text(s.text, n.max_chars) if s.text else []:
+        chunks = chunk_text(s.text, n.max_chars) if s.text else []
+        for i, c in enumerate(chunks):
             if tick:
                 tick()
             parts.append(n.synth(c))
+            if i < len(chunks) - 1:   # the engine leaves ~0.17 s at a join, so sentences across it ran together
+                parts.append(np.zeros(int(SAMPLE_RATE * (SENTENCE_GAP if c[-1] in ".!?\"'”’" else CLAUSE_GAP)), np.float32))
         parts.append(np.zeros(int(SAMPLE_RATE * s.pause), np.float32))
     return np.concatenate(parts) if parts else np.zeros(0, np.float32)
 
