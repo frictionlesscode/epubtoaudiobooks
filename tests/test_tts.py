@@ -76,3 +76,16 @@ def test_tick_runs_before_every_chunk():
 
     render_segments(Fake(), [Segment("One two. Three four.", 0.1)], tick=lambda: events.append(("tick", "")))
     assert events == [("tick", ""), ("synth", "One two."), ("tick", ""), ("synth", "Three four.")]
+
+
+def test_chunk_joins_get_a_pause():   # chunks were glued with no gap: "…itself.Therefore" at ~0.17 s
+    class Fake:
+        max_chars = 20
+
+        def synth(self, t):
+            return np.ones(10, np.float32)
+
+    long = "One two three, four five six. Seven eight."
+    out = render_segments(Fake(), [Segment(long, 0.0)])
+    gaps = [len(g) / SAMPLE_RATE for g in "".join("1" if v else "0" for v in out).strip("0").split("1") if g]
+    assert gaps == [0.2, 0.5]   # comma split, then sentence end; no gap after the segment's last chunk

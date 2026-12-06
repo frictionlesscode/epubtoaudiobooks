@@ -74,13 +74,15 @@ def wylie_runs(text: str, english=frozenset()) -> list[tuple[int, int]]:
     """Spans of space-separated Wylie syllables that contain at least one syllable English can't start with."""
     toks = [(m, _parse(m.group(0))) for m in TOKEN.finditer(text)]
     runs, cur = [], []
+    # a quote mark is not a Wylie apostrophe: 'I, the body' stays English ('i would read "ee")
+    stop = lambda m: m.group(0).lower().strip("'") in STOP
     for m, p in toks + [(None, None)]:
-        joins = p is not None and m.group(0).lower() not in STOP and (not cur or text[cur[-1][0].end():m.start()] == " ")
+        joins = p is not None and not stop(m) and (not cur or text[cur[-1][0].end():m.start()] == " ")
         if not joins:
             if len(cur) > 1 and any(_anchor(t.group(0), q, english) for t, q in cur) or \
                     len(cur) == 1 and _strong(*cur[0], english):
                 runs.append((cur[0][0].start(), cur[-1][0].end()))
-            cur = [(m, p)] if p is not None and m.group(0).lower() not in STOP else []
+            cur = [(m, p)] if p is not None and not stop(m) else []
         else:
             cur.append((m, p))
     return runs
